@@ -1,0 +1,74 @@
+# ============================================================
+# vPump .gitignore
+# Excludes secrets, generated files, and local dev artifacts.
+# ============================================================
+
+# ---------- SECRETS ----------
+# Never commit these — contain JWT_SECRET, Helius keys, PumpPortal keys
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.local
+**/cert.pem
+**/*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.json
+
+# Cloudflared credentials
+.cloudflared/
+*.cloudflared.json
+
+# ---------- NODE ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.yarn-integrity
+.npm
+
+# ---------- BUILD OUTPUT ----------
+frontend/dist/
+frontend/build/
+backend/dist/
+*.tsbuildinfo
+
+# ---------- LOGS ----------
+logs/
+*.log
+backend/logs/
+*.log.*
+
+# ---------- EDITOR / OS ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- LOCAL DEV ----------
+*.local
+.cache/
+tmp/
+temp/
+
+# ---------- AVATAR UPLOADS ----------
+# These are user-uploaded files — should be in S3/R2/Redis, not git
+backend/uploads/
+backend/avatars/
+
+# ---------- TEST / COVERAGE ----------
+coverage/
+.nyc_output/
+*.lcov
+
+# ---------- WINDOWS-SPECIFIC ----------
+*.bak
+*.tmp
+nginx/logs/

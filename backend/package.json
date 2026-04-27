@@ -1,0 +1,26 @@
+{
+  "name": "vpump-backend",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "ingest": "node --env-file=.env ingestion.js",
+    "ws": "node --env-file=.env game-ws.js",
+    "api": "node --env-file=.env rest-api.js",
+    "dev": "concurrently -n ingest,ws,api -c blue,green,yellow \"npm run ingest\" \"npm run ws\" \"npm run api\""
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "helius-sdk": "^2.2.2",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.5",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

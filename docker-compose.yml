@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
+  # Uncomment when you migrate users/holdings off Redis to durable storage
+  # postgres:
+  #   image: postgres:16-alpine
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     POSTGRES_USER: vpump
+  #     POSTGRES_PASSWORD: vpump
+  #     POSTGRES_DB: vpump
+  #   volumes:
+  #     - pg-data:/var/lib/postgresql/data
+
+volumes:
+  redis-data:
+  # pg-data:
